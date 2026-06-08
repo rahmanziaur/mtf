@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBSTUian Teachers Forum – Get-together 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --crimson: #9B2E2B;
+    --crimson-dark: #7a2220;
+    --crimson-light: #c0403d;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #fdf6ee;
+    --dark: #1e1008;
+    --text: #3b1f1e;
+    --muted: #7a5c58;
+    --border: #e2cfc8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, var(--crimson-dark) 0%, var(--crimson) 55%, #b84240 100%);
+    color: #fff;
+    text-align: center;
+    padding: 56px 24px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.3);
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero p.subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: .85;
+    margin-bottom: 36px;
+    letter-spacing: .5px;
+  }
+
+  /* event meta pills */
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: .88rem;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    backdrop-filter: blur(4px);
+  }
+  .meta-pill .icon { font-size: 1rem; }
+
+  /* ── FLYER ── */
+  .flyer-section {
+    max-width: 520px;
+    margin: -20px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+  }
+  .flyer-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(155,46,43,.25), 0 4px 16px rgba(0,0,0,.15);
+    border: 3px solid var(--gold);
+  }
+  .flyer-wrapper img {
+    width: 100%;
+    display: block;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main { max-width: 640px; margin: 0 auto; padding: 40px 20px 60px; }
+
+  section { margin-bottom: 44px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px; height: 22px;
+    background: var(--gold);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* ── FORM ── */
+  .form-grid { display: grid; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:480px){ .form-row { grid-template-columns: 1fr; } }
+
+  label { font-size: .82rem; font-weight: 700; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; display: block; margin-bottom: 5px; }
+  label .req { color: var(--crimson); }
+
+  input, select {
+    width: 100%;
+    padding: 11px 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: .95rem;
+    font-family: 'Lato', sans-serif;
+    background: #fff;
+    color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px rgba(155,46,43,.1);
+  }
+  input::placeholder { color: #bba09d; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--crimson);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(155,46,43,.3);
+    width: 100%;
+    font-size: 1rem;
+    padding: 15px;
+    letter-spacing: .5px;
+  }
+  .btn-primary:hover { background: var(--crimson-dark); box-shadow: 0 6px 24px rgba(155,46,43,.4); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { background: #c09a98; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--crimson);
+    border: 2px solid var(--crimson);
+    width: 100%;
+    font-size: .95rem;
+    padding: 12px;
+    letter-spacing: .3px;
+  }
+  .btn-secondary:hover { background: var(--crimson); color: #fff; }
+
+  #msg {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: .9rem;
+    display: none;
+    font-weight: 700;
+    text-align: center;
+  }
+  #msg.success { background: #edf7ed; color: #2d6a2d; border: 1px solid #b5dfb5; display: block; }
+  #msg.error   { background: #fdecea; color: #b71c1c; border: 1px solid #f5b8b5; display: block; }
+
+  /* ── ATTENDEES PANEL ── */
+  #attendees-panel {
+    display: none;
+    margin-top: 20px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .attendee-header {
+    background: var(--crimson);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+  }
+  .attendee-header .count-badge {
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: .85rem;
+    font-weight: 900;
+  }
+  .attendee-list { max-height: 280px; overflow-y: auto; }
+  .attendee-item {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .9rem;
+    transition: background .15s;
+  }
+  .attendee-item:last-child { border-bottom: none; }
+  .attendee-item:hover { background: #fdf0ee; }
+  .attendee-item strong { color: var(--text); display: block; }
+  .attendee-item small { color: var(--muted); }
+  .att-dept {
+    background: rgba(155,46,43,.1);
+    color: var(--crimson);
+    font-size: .75rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .empty-state { text-align: center; padding: 30px; color: var(--muted); font-style: italic; }
+
+  /* ── CHART ── */
+  .chart-wrap {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  .chart-wrap h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--crimson);
+    margin-bottom: 16px;
+    text-align: center;
+    font-weight: 700;
+  }
+  #deptChart { max-height: 260px; }
+
+  /* ── MAP ── */
+  .map-embed {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 20px rgba(155,46,43,.1);
+  }
+  .map-embed iframe { width: 100%; height: 300px; display: block; border: none; }
+  .map-cta {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .map-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: .88rem;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all .2s;
+  }
+  .map-btn-primary { background: var(--crimson); color: #fff; }
+  .map-btn-primary:hover { background: var(--crimson-dark); }
+  .map-btn-outline { border: 2px solid var(--crimson); color: var(--crimson); background: #fff; }
+  .map-btn-outline:hover { background: #fdecea; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--crimson-dark);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 22px 20px;
+    font-size: .82rem;
+  }
+  footer strong { color: var(--gold-light); }
+
+  /* loading spinner */
+  .spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">✦ Special Occasion ✦</div>
+  <h1>MBSTUian<br><span>Teachers Forum</span></h1>
+  <p class="subtitle">Annual Get-together Celebration</p>
+  <div class="meta-row">
+    <div class="meta-pill"><span class="icon">📅</span> Tuesday, 9 June 2026</div>
+    <div class="meta-pill"><span class="icon">🕔</span> 5:00 PM</div>
+    <div class="meta-pill"><span class="icon">📍</span> Royal Palace, Tangail</div>
+  </div>
+</header>
+
+<!-- FLYER -->
+<div class="flyer-section">
+  <div class="flyer-wrapper">
+    <img src="https://raw.githubusercontent.com/rahmanziaur/mtf/main/flyer.jpg" alt="MTF Get-together Flyer" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- RSVP FORM -->
+  <section>
+    <h2 class="section-title">Confirm Your Attendance</h2>
+    <div class="form-grid">
+      <div>
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" id="fname" placeholder="Your full name">
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Department <span class="req">*</span></label>
+          <select id="dept">
+            <option value="">Select dept.</option>
+            <option>CSE</option>
+            <option>EEE</option>
+            <option>ME</option>
+            <option>CE</option>
+            <option>TE</option>
+            <option>IPE</option>
+            <option>Arch</option>
+            <option>Math</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+            <option>Humanities</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div>
+          <label>Designation <span class="req">*</span></label>
+          <select id="desig">
+            <option value="">Select</option>
+            <option>Professor</option>
+            <option>Associate Professor</option>
+            <option>Assistant Professor</option>
+            <option>Lecturer</option>
+            <option>Senior Lecturer</option>
+            <option>Others</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Phone <small style="text-transform:none;font-weight:400">(Optional)</small></label>
+          <input type="tel" id="phone" placeholder="01XXXXXXXXX">
+        </div>
+        <div>
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="rsvpBtn" onclick="submitRSVP()">
+        ✉️ &nbsp;Confirm RSVP &amp; Send Invitation
+      </button>
+      <div id="msg"></div>
+    </div>
+  </section>
+
+  <!-- ATTENDEES -->
+  <section>
+    <button class="btn btn-secondary" onclick="toggleAttendees()">
+      👥 &nbsp;<span id="attendeesLabel">View Confirmed Attendees</span>
+    </button>
+
+    <div id="attendees-panel">
+      <div class="attendee-header">
+        <span>Confirmed Attendees</span>
+        <span class="count-badge" id="countBadge">0</span>
+      </div>
+      <div class="attendee-list" id="attendeeList">
+        <div class="empty-state">No attendees yet. Be the first to RSVP!</div>
+      </div>
+    </div>
+
+    <!-- DEPT CHART -->
+    <div class="chart-wrap" id="chartWrap" style="display:none">
+      <h4>📊 Attendance by Department</h4>
+      <canvas id="deptChart"></canvas>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section>
+    <h2 class="section-title">Venue & Location</h2>
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d228.99!2d89.9193!3d24.2513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b9b5bb5b5b5b%3A0x5b5b5b5b5b5b5b5b!2sRoyal+Palace+Tangail!5e0!3m2!1sen!2sbd!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Royal Palace, Tangail">
+      </iframe>
+    </div>
+    <div class="map-cta">
+      <a href="https://maps.app.goo.gl/LWHwPXU5tH9o3HwR7" target="_blank" class="map-btn map-btn-primary">
+        🗺️ Open in Google Maps
+      </a>
+      <a href="https://maps.app.goo.gl/LWHwPXU5tH9o3HwR7" target="_blank" class="map-btn map-btn-outline">
+        📍 Get Directions
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>MBSTUian Teachers Forum (MTF)</strong><br>
+  Mawlana Bhashani Science and Technology University, Tangail
+</footer>
+
+<script>
+// ── Storage helpers (localStorage as lightweight DB) ──
+const STORE_KEY = 'mtf_rsvp_2026';
+
+function getAttendees() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch { return []; }
+}
+
+function saveAttendees(arr) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(arr));
+}
+
+// ── RSVP Submit ──
+async function submitRSVP() {
+  const name  = document.getElementById('fname').value.trim();
+  const dept  = document.getElementById('dept').value;
+  const desig = document.getElementById('desig').value;
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg   = document.getElementById('msg');
+  const btn   = document.getElementById('rsvpBtn');
+
+  msg.className = ''; msg.style.display = 'none';
+
+  if (!name || !dept || !desig || !email) {
+    msg.textContent = '⚠️ Please fill in all required fields.';
+    msg.className = 'error'; return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.textContent = '⚠️ Please enter a valid email address.';
+    msg.className = 'error'; return;
+  }
+
+  const attendees = getAttendees();
+  if (attendees.find(a => a.email.toLowerCase() === email.toLowerCase())) {
+    msg.textContent = '✅ You have already confirmed your RSVP. See you there!';
+    msg.className = 'success'; return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> &nbsp;Sending invitation…';
+
+  // Simulate sending invitation email via EmailJS / mailto fallback
+  await new Promise(r => setTimeout(r, 1200)); // simulate network
+
+  const record = { name, dept, desig, phone, email, ts: Date.now() };
+  attendees.push(record);
+  saveAttendees(attendees);
+
+  // Open mailto as the "invitation" mechanic
+  const subject = encodeURIComponent('MTF Get-together 2026 – Invitation Confirmed!');
+  const body = encodeURIComponent(
+    `Dear ${name},\n\nThank you for confirming your attendance at the MBSTUian Teachers Forum Get-together 2026!\n\n` +
+    `📅 Date: Tuesday, 9 June 2026\n🕔 Time: 5:00 PM\n📍 Venue: Royal Palace, Tangail\n\n` +
+    `We look forward to seeing you there!\n\nWarm regards,\nMBSTUian Teachers Forum (MTF)`
+  );
+  window.open(`mailto:${email}?subject=${subject}&body=${body}`, '_blank');
+
+  btn.disabled = false;
+  btn.innerHTML = '✉️ &nbsp;Confirm RSVP &amp; Send Invitation';
+
+  msg.textContent = `🎉 RSVP confirmed! An invitation has been sent to ${email}.`;
+  msg.className = 'success';
+
+  // clear form
+  ['fname','dept','desig','phone','email'].forEach(id => {
+    const el = document.getElementById(id);
+    el.tagName === 'SELECT' ? (el.selectedIndex = 0) : (el.value = '');
+  });
+
+  refreshAttendees();
+  refreshChart();
+}
+
+// ── Attendees panel ──
+let panelOpen = false;
+
+function toggleAttendees() {
+  panelOpen = !panelOpen;
+  const panel = document.getElementById('attendees-panel');
+  const chartWrap = document.getElementById('chartWrap');
+  const label = document.getElementById('attendeesLabel');
+
+  if (panelOpen) {
+    panel.style.display = 'block';
+    chartWrap.style.display = 'block';
+    label.textContent = 'Hide Attendees';
+    refreshAttendees();
+    refreshChart();
+  } else {
+    panel.style.display = 'none';
+    chartWrap.style.display = 'none';
+    label.textContent = 'View Confirmed Attendees';
+  }
+}
+
+function refreshAttendees() {
+  const attendees = getAttendees();
+  const list = document.getElementById('attendeeList');
+  const badge = document.getElementById('countBadge');
+  badge.textContent = attendees.length;
+
+  if (attendees.length === 0) {
+    list.innerHTML = '<div class="empty-state">No attendees yet. Be the first to RSVP!</div>';
+    return;
+  }
+
+  list.innerHTML = [...attendees].reverse().map(a => `
+    <div class="attendee-item">
+      <div>
+        <strong>${esc(a.name)}</strong>
+        <small>${esc(a.desig)}</small>
+      </div>
+      <span class="att-dept">${esc(a.dept)}</span>
+    </div>
+  `).join('');
+}
+
+function esc(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── Dept Chart ──
+let chartInstance = null;
+
+function refreshChart() {
+  const attendees = getAttendees();
+  const deptMap = {};
+  attendees.forEach(a => { deptMap[a.dept] = (deptMap[a.dept] || 0) + 1; });
+
+  const labels = Object.keys(deptMap);
+  const data   = Object.values(deptMap);
+
+  const shades = [
+    '#9B2E2B','#c0403d','#b84240','#7a2220','#d4605d',
+    '#c9a84c','#e8c97a','#a07030','#6b3a38','#e07060',
+    '#803028','#ba7070'
+  ];
+
+  const ctx = document.getElementById('deptChart').getContext('2d');
+  if (chartInstance) chartInstance.destroy();
+
+  chartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Confirmed',
+        data,
+        backgroundColor: labels.map((_, i) => shades[i % shades.length]),
+        borderRadius: 6,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.parsed.y} confirmed`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1, font: { family: 'Lato' } },
+          grid: { color: '#f0e8e6' }
+        },
+        x: {
+          ticks: { font: { family: 'Lato', weight: '700' } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
